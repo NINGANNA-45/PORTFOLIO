@@ -27,6 +27,20 @@ function ProjectCard({ project, index }) {
         <h3 className="project-card__title">{project.title}</h3>
         <p className="project-card__desc">{project.description}</p>
 
+        {/* Features list */}
+        {project.features && project.features.length > 0 && (
+          <ul className="project-card__features" aria-label={`Key features of ${project.title}`}>
+            {project.features.map((feature, i) => (
+              <li key={i} className="project-card__feature-item">
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style={{ flexShrink: 0, marginTop: '3px' }}>
+                  <circle cx="5" cy="5" r="3" fill="var(--mint)" opacity="0.7" />
+                </svg>
+                {feature}
+              </li>
+            ))}
+          </ul>
+        )}
+
         {/* Tags */}
         <div className="project-card__tags" aria-label="Technologies used">
           {project.tags.map(tag => (
@@ -88,7 +102,7 @@ function Projects() {
               Things I've <span>Built</span>
             </h2>
             <p className="section-desc">
-              A collection of projects I've worked on — including concepts, experiments, and upcoming work. All entries are editable from the central config.
+              A selection of full-stack and data-driven projects I've built — each one reflecting real problem-solving, hands-on development, and continuous learning.
             </p>
           </div>
 

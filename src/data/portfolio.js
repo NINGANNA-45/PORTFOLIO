@@ -11,12 +11,14 @@ export const personalInfo = {
   tagline: 'Building Ideas Into Reality.',
   taglineHighlight: 'Ideas Into Reality',
   intro:
-    "I'm a developer passionate about building practical applications, solving problems through code, and continuously learning. I enjoy exploring data structures and algorithms, developing useful software projects, and turning ideas into working solutions.",
+    "B.Tech CSE student focused on full-stack development, Data Structures & Algorithms, and building practical software — from interactive web apps to data-driven tools.",
   aboutMe:
-    "I'm a developer who enjoys learning by building. I like breaking down complex problems, strengthening my data structures and algorithms skills, and creating projects that solve practical problems. I'm continuously exploring software development and AI/ML while improving my coding and collaboration skills. I'm excited to contribute to real-world projects and grow through an internship opportunity.",
+    "I'm a B.Tech Computer Science Engineering student who believes the best way to learn is to build. My foundation in Data Structures & Algorithms shapes how I approach problems — analytically and systematically. I have hands-on experience developing full-stack applications using React, Node.js, Express.js, and SQLite, and I enjoy working across the entire development stack. I'm also actively exploring AI/ML concepts and their real-world applications. My goal is to continuously sharpen my technical skills, write clean maintainable code, and contribute to projects that create real impact.",
   email: 'shirashyadpundalik@gmail.com',
   isAvailableForInternship: true,
   availabilityLabel: 'Open for Internships',
+  // Place your resume PDF at public/resume.pdf to enable download
+  resumeUrl: '/resume.pdf',
 };
 
 export const socialLinks = {
@@ -36,16 +38,21 @@ export const interests = [
 
 export const skills = [
   { name: 'Java', category: 'Language' },
+  { name: 'Python', category: 'Language' },
   { name: 'JavaScript', category: 'Language' },
-  { name: 'HTML5', category: 'Web' },
-  { name: 'CSS3', category: 'Web' },
-  { name: 'React', category: 'Framework' },
-  { name: 'Node.js', category: 'Runtime' },
+  { name: 'HTML5', category: 'Frontend' },
+  { name: 'CSS3', category: 'Frontend' },
+  { name: 'React', category: 'Frontend' },
+  { name: 'Node.js', category: 'Backend' },
+  { name: 'Express.js', category: 'Backend' },
+  { name: 'FastAPI', category: 'Backend' },
+  { name: 'REST APIs', category: 'Backend' },
   { name: 'SQL', category: 'Database' },
+  { name: 'SQLite', category: 'Database' },
   { name: 'Git', category: 'Tool' },
   { name: 'GitHub', category: 'Tool' },
-  { name: 'DSA', category: 'Concept' },
-  { name: 'AI/ML', category: 'Concept' },
+  { name: 'DSA', category: 'Core CS' },
+  { name: 'OOP', category: 'Core CS' },
 ];
 
 export const projects = [
@@ -53,9 +60,15 @@ export const projects = [
     id: 1,
     title: 'VisualDSA',
     description:
-      'An interactive DSA learning and visualization platform designed to help learners understand algorithms through code execution, visual animations, and hands-on practice.',
-    tags: ['React', 'JavaScript', 'Vite', 'Node.js', 'DSA'],
-    githubUrl: 'https://github.com/NINGANNA-45',
+      'Built an interactive DSA learning platform where I designed the algorithm visualization workflows and the step-by-step execution interface — making abstract concepts tangible through code and animation.',
+    features: [
+      'Designed the interactive practice interface and visualization workflow',
+      'Implemented step-by-step algorithm execution with state rendering',
+      'Integrated a multi-language code editor (Java, Python, JavaScript)',
+      'Supported custom user input for hands-on algorithm exploration',
+    ],
+    tags: ['React', 'JavaScript', 'Vite', 'Node.js', 'Express.js'],
+    githubUrl: 'https://github.com/NINGANNA-45/VisualDSA',
     demoUrl: 'https://visualdsa-six.vercel.app/',
     isPlaceholder: false,
     icon: '🧠',
@@ -64,8 +77,14 @@ export const projects = [
     id: 2,
     title: 'IPL Analytics',
     description:
-      'A data analytics project focused on exploring IPL cricket data, analyzing team and player performance, and presenting useful insights through data-driven visualizations.',
-    tags: ['Python', 'Pandas', 'Data Analysis', 'FastAPI', 'Data Visualization'],
+      'Built a cricket analytics project where I implemented the data-processing workflows and REST API endpoints — transforming raw IPL match data into structured, queryable insights.',
+    features: [
+      'Implemented data-processing and cleaning pipelines with Pandas',
+      'Built FastAPI REST endpoints to serve analytics results',
+      'Engineered statistical summaries of IPL player and team performance',
+      'Produced data visualizations to communicate findings effectively',
+    ],
+    tags: ['Python', 'Pandas', 'FastAPI', 'REST APIs', 'Data Visualization'],
     githubUrl: 'https://github.com/NINGANNA-45/IPL-Analytics',
     demoUrl: 'https://ipl-analytics-pied.vercel.app/',
     isPlaceholder: false,
@@ -75,8 +94,14 @@ export const projects = [
     id: 3,
     title: 'Restaurant Management',
     description:
-      'A restaurant management application built to organize restaurant operations through a web interface and backend services.',
-    tags: ['JavaScript', 'Node.js', 'Express.js', 'SQLite', 'React'],
+      'Built a full-stack restaurant management app where I handled the frontend-backend integration and the database-backed operations — connecting a React UI to an Express.js REST API with an SQLite database.',
+    features: [
+      'Developed the React frontend and connected it to an Express.js REST API',
+      'Designed and integrated SQLite database via Turso for persistent storage',
+      'Built REST endpoints for menu, order, and restaurant data management',
+      'Configured and deployed the full stack to a live production environment',
+    ],
+    tags: ['React', 'Node.js', 'Express.js', 'REST APIs', 'SQLite', 'Turso'],
     githubUrl: 'https://github.com/NINGANNA-45/Restaurant-Management',
     demoUrl: 'https://restaurant-management-blush-rho.vercel.app/',
     isPlaceholder: false,

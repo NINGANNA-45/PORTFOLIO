@@ -6,8 +6,9 @@ import './Hero.css';
 const TERMINAL_LINES = [
   { prompt: '>', text: 'const developer = {', color: 'var(--text-primary)' },
   { prompt: ' ', text: '  name: "Ninganna Pundalik",', color: '#9FFFE0' },
-  { prompt: ' ', text: '  learning: "Data Structures and Algorithms",', color: '#9FFFE0' },
-  { prompt: ' ', text: '  goal: "Build Useful Things",', color: '#9FFFE0' },
+  { prompt: ' ', text: '  degree: "B.Tech CSE",', color: '#9FFFE0' },
+  { prompt: ' ', text: '  stack: ["React", "Node.js", "Java"],', color: '#9FFFE0' },
+  { prompt: ' ', text: '  loves: ["DSA", "Full-Stack", "AI/ML"],', color: '#9FFFE0' },
   { prompt: ' ', text: '  isAvailable: true', color: '#4DFF88' },
   { prompt: '>', text: '};', color: 'var(--text-primary)' },
   { prompt: '>', text: 'developer.start();', color: '#C7FFE9' },
@@ -121,8 +122,21 @@ function Hero() {
               </svg>
               Explore My Projects
             </button>
-            <button
+            <a
+              href={personalInfo.resumeUrl}
+              download="Ninganna_Pundalik_Resume.pdf"
               className="btn btn-outline"
+              aria-label="Download resume PDF"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Download Resume
+            </a>
+            <button
+              className="btn btn-ghost"
               onClick={() => scrollTo('contact')}
               aria-label="Scroll to contact section"
             >

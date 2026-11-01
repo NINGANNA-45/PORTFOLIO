@@ -100,7 +100,26 @@
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.75;
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Feature list */
+.project-card__features {
+  list-style: none;
+  margin: 0 0 1rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.project-card__feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 /* Tags */
