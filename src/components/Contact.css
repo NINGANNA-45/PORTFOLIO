@@ -1,0 +1,146 @@
+.contact__inner {
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact__inner--visible {
+  opacity: 1;
+  transform: none;
+}
+
+.contact__header {
+  margin-bottom: 3rem;
+}
+
+.contact__header .section-label,
+.contact__header .section-title {
+  display: block;
+  text-align: center;
+}
+
+.contact__header .section-label {
+  display: flex;
+  justify-content: center;
+}
+
+.contact__desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.78;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* Card */
+.contact__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: var(--shadow-card), 0 0 60px rgba(159, 255, 224, 0.04);
+}
+
+/* Email row */
+.contact__email-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 1.75rem;
+  text-align: left;
+}
+
+.contact__email-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--mint-dim);
+  border: 1px solid var(--mint-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mint);
+  flex-shrink: 0;
+}
+
+.contact__email-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+}
+
+.contact__email-address {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--mint);
+  text-decoration: none;
+  word-break: break-all;
+  transition: color 0.2s ease;
+}
+
+.contact__email-address:hover {
+  color: var(--mint-soft);
+  text-decoration: underline;
+}
+
+.contact__email-address:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Divider */
+.contact__divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-subtle), transparent);
+  margin-bottom: 1.75rem;
+}
+
+/* Buttons */
+.contact__buttons {
+  display: flex;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.contact__btn {
+  flex: 1;
+  justify-content: center;
+  min-width: 140px;
+}
+
+/* Glow */
+.contact__bg-glow {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 200px;
+  background: radial-gradient(ellipse, rgba(159, 255, 224, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (max-width: 600px) {
+  .contact__card {
+    padding: 1.75rem 1.25rem;
+  }
+  .contact__buttons {
+    flex-direction: column;
+  }
+  .contact__btn {
+    min-width: unset;
+  }
+  .contact__email-address {
+    font-size: 0.9rem;
+  }
+}

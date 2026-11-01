@@ -1,0 +1,171 @@
+.projects__inner {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.projects__inner--visible {
+  opacity: 1;
+  transform: none;
+}
+
+.projects__header {
+  margin-bottom: 3rem;
+}
+
+/* Grid */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+/* Project Card */
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--mint-border), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover {
+  border-color: var(--mint-border);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift), 0 0 30px rgba(159, 255, 224, 0.06);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* Card header */
+.project-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+}
+
+.project-card__icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.project-card__badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: rgba(56, 68, 63, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 100px;
+  padding: 0.2rem 0.65rem;
+}
+
+/* Card body */
+.project-card__body {
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.65rem;
+  line-height: 1.3;
+}
+
+.project-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 1.1rem;
+}
+
+/* Tags */
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--mint);
+  background: var(--mint-dim);
+  border: 1px solid var(--mint-border);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  letter-spacing: 0.03em;
+}
+
+/* Card actions */
+.project-card__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.project-card__btn {
+  font-size: 0.82rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  flex: 1;
+  justify-content: center;
+}
+
+.project-card__btn--disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  flex: 1;
+  justify-content: center;
+  color: var(--text-muted);
+  background: rgba(56, 68, 63, 0.3);
+  border: 1px solid var(--border-subtle);
+  cursor: not-allowed;
+}
+
+/* Smaller ghost secondary button (GitHub) */
+.project-card__btn--sm {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.78rem;
+}
+
+/* CTA */
+.projects__cta {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 700px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}
