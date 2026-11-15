@@ -14,7 +14,7 @@ function Footer() {
             <span className="footer__logo-initials" aria-hidden="true">NP</span>
             <span className="footer__logo-name">{personalInfo.displayName}</span>
           </div>
-          <p className="footer__tagline">Designed with curiosity. Built with code.</p>
+          
         </div>
 
         {/* Social links */}
