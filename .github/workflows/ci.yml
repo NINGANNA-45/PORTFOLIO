@@ -1,4 +1,3 @@
-
 name: Portfolio CI and Docker Publish
 
 on:
@@ -8,17 +7,18 @@ on:
   pull_request:
     branches:
       - cloudforge-test
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  build:
-    name: Build and Publish Portfolio
+  ci:
+    name: CI - Dependencies, Tests & Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout source code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -30,26 +30,57 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build portfolio
+      - name: Inspect package.json scripts
+        id: inspect
+        run: |
+          node -e "
+            const fs = require('fs');
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const testScript = pkg.scripts && pkg.scripts.test ? String(pkg.scripts.test).trim() : '';
+            const hasTests = Boolean(testScript) && !testScript.includes('no test specified');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_tests=' + hasTests + '\n');
+            console.log('Configured scripts:', Object.keys(pkg.scripts || {}).join(', '));
+            console.log('Tests configured:', hasTests);
+          "
+
+      - name: Run automated tests
+        if: steps.inspect.outputs.has_tests == 'true'
+        run: npm test
+
+      - name: Report unconfigured tests
+        if: steps.inspect.outputs.has_tests != 'true'
+        run: echo "Tests are NOT CONFIGURED in package.json; skipping test execution."
+
+      - name: Run application build
         run: npm run build
 
+  docker:
+    name: Docker - Build & Push Image
+    needs: ci
+    if: github.event_name != 'pull_request' && needs.ci.result == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
       - name: Set up Docker Buildx
-        if: github.event_name == 'push'
         uses: docker/setup-buildx-action@v3
 
-      - name: Login to Docker Hub
-        if: github.event_name == 'push'
+      - name: Log in to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Build and push Docker image
-        if: github.event_name == 'push'
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ninganna45/portfolio:latest
-            ninganna45/portfolio:${{ github.sha }}
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t ninganna45/portfolio:${{ github.sha }} \
+            -t ninganna45/portfolio:latest \
+            .
+
+      - name: Push Docker image to Docker Hub
+        run: |
+          docker push ninganna45/portfolio:${{ github.sha }}
+          docker push ninganna45/portfolio:latest
