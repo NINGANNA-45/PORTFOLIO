@@ -30,26 +30,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Inspect package.json scripts
-        id: inspect
-        run: |
-          node -e "
-            const fs = require('fs');
-            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            const testScript = pkg.scripts && pkg.scripts.test ? String(pkg.scripts.test).trim() : '';
-            const hasTests = Boolean(testScript) && !testScript.includes('no test specified');
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'has_tests=' + hasTests + '\n');
-            console.log('Configured scripts:', Object.keys(pkg.scripts || {}).join(', '));
-            console.log('Tests configured:', hasTests);
-          "
-
       - name: Run automated tests
-        if: steps.inspect.outputs.has_tests == 'true'
         run: npm test
-
-      - name: Report unconfigured tests
-        if: steps.inspect.outputs.has_tests != 'true'
-        run: echo "Tests are NOT CONFIGURED in package.json; skipping test execution."
 
       - name: Run application build
         run: npm run build
