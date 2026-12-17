@@ -94,7 +94,7 @@ function Hero() {
         {/* Left: Content */}
         <div className="hero__content">
           <p className="hero__eyebrow animate-fade-up">
-            HELLO, WORLD! I'M NINGANNA
+            HELLO, WORLD! I'M NINGANNAS PUNDALIK
           </p>
 
           <h1 className="hero__heading animate-fade-up" style={{ animationDelay: '0.1s' }}>
